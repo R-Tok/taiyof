@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { getInfoPosts, formatInfoPublishedAt } from "@/lib/info-posts";
 
@@ -7,6 +8,12 @@ export const metadata: Metadata = {
   description:
     "新潟県上越市の賃貸・売買物件。太陽不動産株式会社がアパート、マンション、戸建、土地をご案内します。",
 };
+
+const greetingPoints = [
+  "賃貸物件、売買物件をお探しの方",
+  "不動産の有効活用、資産運用をお考えの方",
+  "不動産の売却をお考えの方",
+];
 
 const entries = [
   {
@@ -65,6 +72,45 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="text-center">
+          <p className="text-sm font-medium tracking-wide text-sky-900">GREETING</p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight">ごあいさつ</h2>
+        </div>
+        <div className="mt-8 grid overflow-hidden rounded-2xl border border-stone-200 md:grid-cols-2">
+          <div className="relative h-72 bg-stone-100 md:h-full md:min-h-72">
+            <Image
+              src="/greeting/office.jpg"
+              alt="太陽不動産オフィスの外観"
+              fill
+              sizes="(min-width: 768px) 36rem, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="space-y-4 bg-stone-50 px-6 py-8 text-sm leading-7 text-stone-700 sm:px-8 sm:py-10 sm:text-base">
+            <p className="text-base font-medium leading-8 text-stone-900 sm:text-lg">
+              上越市を中心に不動産の売買・賃貸情報等多数ご用意しております。
+            </p>
+            <p>
+              不動産賃貸（アパート・マンション・戸建て・テナント・月極駐車場）
+              <br />
+              不動産売買（土地・建物・分譲地・事業用地）など
+            </p>
+            <p>不動産情報を豊富に取り揃えて皆様のご来店をお待ちしております。</p>
+            <ul className="list-disc space-y-1 pl-5">
+              {greetingPoints.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <p>
+              お気軽にご相談ください。
+              <br />
+              上越市の充実した物件情報の中からあなたのご要望にお応えします。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <h2 className="text-2xl font-semibold tracking-tight">物件を探す</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {entries.map((entry) => (
@@ -111,6 +157,22 @@ export default async function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="border-t border-stone-200">
+        <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+          <h2 className="text-2xl font-semibold tracking-tight">アクセス</h2>
+          <div className="mt-6 overflow-hidden rounded-2xl border border-stone-200">
+            <iframe
+              title="太陽不動産株式会社の地図"
+              src="https://www.google.com/maps?q=37.1262138,138.2469817&hl=ja&z=17&output=embed"
+              className="h-[420px] w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
         </div>
       </section>
     </main>
