@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { AreaFilter } from "@/components/property/AreaFilter";
 import { LayoutFilter } from "@/components/property/LayoutFilter";
 import { PropertyBreadcrumbs } from "@/components/property/PropertyBreadcrumbs";
 import { RentPropertyList } from "@/components/property/RentPropertyList";
 import { getPropertiesByCategoryKey } from "@/lib/properties";
 import {
+  addressAreaLabel,
   getAllCategoryDefinitions,
   getCategoryBreadcrumbs,
   getRentHubCategories,
+  parseAddressArea,
   RENT_HUB,
   resolveCategory,
+  type CategoryDefinition,
 } from "@/lib/property-routes";
 
 type PageProps = {
   params: Promise<{ category?: string[] }>;
+  searchParams: Promise<{ area?: string | string[] }>;
 };
 
 export function generateStaticParams() {
@@ -81,7 +87,51 @@ function RentHub() {
   );
 }
 
-export default async function RentPage({ params }: PageProps) {
+async function RentCategoryResults({
+  definition,
+  searchParams,
+  heading,
+}: {
+  definition: CategoryDefinition;
+  searchParams: PageProps["searchParams"];
+  heading: string;
+}) {
+  const area = parseAddressArea((await searchParams).area);
+  const buildingKind = definition.rent?.buildingKind;
+  if (!buildingKind) {
+    notFound();
+  }
+
+  const properties = (await getPropertiesByCategoryKey(definition.key)).filter(
+    (property) => !area || property.addressArea === addressAreaLabel(area),
+  );
+
+  return (
+    <>
+      <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{heading}</h1>
+          {definition.description ? (
+            <p className="mt-3 text-stone-600">{definition.description}</p>
+          ) : null}
+        </div>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <AreaFilter pathname={definition.href} value={area ?? "all"} />
+          {buildingKind === "apartment" || buildingKind === "mansion" ? (
+            <LayoutFilter
+              buildingKind={buildingKind}
+              value={definition.rent?.layoutGroup ?? "all"}
+              area={area}
+            />
+          ) : null}
+        </div>
+      </div>
+      <RentPropertyList properties={properties} />
+    </>
+  );
+}
+
+export default async function RentPage({ params, searchParams }: PageProps) {
   const { category } = await params;
 
   if (!category?.length) {
@@ -106,7 +156,6 @@ export default async function RentPage({ params }: PageProps) {
     notFound();
   }
 
-  const properties = await getPropertiesByCategoryKey(definition.key);
   const breadcrumbs = getCategoryBreadcrumbs(definition);
   const buildingKind = definition.rent.buildingKind;
   const heading =
@@ -116,24 +165,13 @@ export default async function RentPage({ params }: PageProps) {
     <main className="flex flex-1 flex-col bg-white text-stone-900">
       <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
         <PropertyBreadcrumbs items={breadcrumbs} />
-        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              {heading}
-            </h1>
-            {definition.description ? (
-              <p className="mt-3 text-stone-600">{definition.description}</p>
-            ) : null}
-          </div>
-          {buildingKind === "apartment" || buildingKind === "mansion" ? (
-            <LayoutFilter
-              buildingKind={buildingKind}
-              value={definition.rent.layoutGroup ?? "all"}
-            />
-          ) : null}
-        </div>
-
-        <RentPropertyList properties={properties} />
+        <Suspense fallback={<p className="mt-4 text-sm text-stone-500">読み込み中</p>}>
+          <RentCategoryResults
+            definition={definition}
+            searchParams={searchParams}
+            heading={heading}
+          />
+        </Suspense>
       </div>
     </main>
   );

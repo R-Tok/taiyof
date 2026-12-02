@@ -107,7 +107,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           {detailFields.map((field) => (
             <div
               key={field.label}
-              className="grid gap-1 py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6 sm:py-5"
+              className="grid gap-1 py-2 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6 sm:py-3"
             >
               <dt className="text-sm font-medium text-stone-500">{field.label}</dt>
               <dd

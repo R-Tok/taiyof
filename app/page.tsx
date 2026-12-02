@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Icon } from "@iconify/react";
 import { getInfoPosts, formatInfoPublishedAt } from "@/lib/info-posts";
 
 export const metadata: Metadata = {
@@ -163,6 +164,16 @@ export default async function Home() {
       <section className="border-t border-stone-200">
         <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
           <h2 className="text-2xl font-semibold tracking-tight">アクセス</h2>
+          <p className="mt-2">〒943-0827 新潟県上越市栄町7-6</p>
+          <p className="mt-2 flex items-center gap-2">
+            <Icon
+              icon="mdi:train"
+              inline
+              className="size-4 shrink-0"
+              aria-hidden="true"
+            />
+            電車の場合・・・妙高はねうまライン高田駅から徒歩18分
+          </p>
           <div className="mt-6 overflow-hidden rounded-2xl border border-stone-200">
             <iframe
               title="太陽不動産株式会社の地図"

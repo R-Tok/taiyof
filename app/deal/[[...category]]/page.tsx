@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { AreaFilter } from "@/components/property/AreaFilter";
 import { DealPropertyList } from "@/components/property/DealPropertyList";
 import { PropertyBreadcrumbs } from "@/components/property/PropertyBreadcrumbs";
 import { getPropertiesByCategoryKey } from "@/lib/properties";
 import {
+  addressAreaLabel,
   DEAL_HUB,
   getCategoryBreadcrumbs,
   getDealHubCategories,
+  parseAddressArea,
   resolveCategory,
+  type CategoryDefinition,
 } from "@/lib/property-routes";
 
 type PageProps = {
   params: Promise<{ category?: string[] }>;
+  searchParams: Promise<{ area?: string | string[] }>;
 };
 
 export function generateStaticParams() {
@@ -79,7 +85,40 @@ function DealHub() {
   );
 }
 
-export default async function DealPage({ params }: PageProps) {
+async function DealCategoryResults({
+  definition,
+  searchParams,
+}: {
+  definition: CategoryDefinition;
+  searchParams: PageProps["searchParams"];
+}) {
+  const area = parseAddressArea((await searchParams).area);
+  const properties = (await getPropertiesByCategoryKey(definition.key)).filter(
+    (property) => !area || property.addressArea === addressAreaLabel(area),
+  );
+
+  return (
+    <>
+      <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            {definition.title}
+          </h1>
+          {definition.description ? (
+            <p className="mt-3 text-stone-600">{definition.description}</p>
+          ) : null}
+        </div>
+        <AreaFilter pathname={definition.href} value={area ?? "all"} />
+      </div>
+      <DealPropertyList
+        properties={properties}
+        kind={definition.deal?.kind ?? "house-mansion"}
+      />
+    </>
+  );
+}
+
+export default async function DealPage({ params, searchParams }: PageProps) {
   const { category } = await params;
 
   if (!category?.length) {
@@ -104,24 +143,15 @@ export default async function DealPage({ params }: PageProps) {
     notFound();
   }
 
-  const properties = await getPropertiesByCategoryKey(definition.key);
   const breadcrumbs = getCategoryBreadcrumbs(definition);
 
   return (
     <main className="flex flex-1 flex-col bg-white text-stone-900">
       <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
         <PropertyBreadcrumbs items={breadcrumbs} />
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
-          {definition.title}
-        </h1>
-        {definition.description ? (
-          <p className="mt-3 text-stone-600">{definition.description}</p>
-        ) : null}
-
-        <DealPropertyList
-          properties={properties}
-          kind={definition.deal?.kind ?? "house-mansion"}
-        />
+        <Suspense fallback={<p className="mt-4 text-sm text-stone-500">読み込み中</p>}>
+          <DealCategoryResults definition={definition} searchParams={searchParams} />
+        </Suspense>
       </div>
     </main>
   );

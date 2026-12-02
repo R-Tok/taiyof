@@ -16,6 +16,7 @@
     "resend": "^6.39.0"
   },
   "devDependencies": {
+    "@iconify/react": "^6.0.4",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

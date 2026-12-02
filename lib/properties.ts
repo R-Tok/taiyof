@@ -7,6 +7,7 @@ import {
   isMicroCMSConfigured,
   MicroCMSFetchError,
 } from "@/lib/microcms";
+import { ADDRESS_AREAS } from "@/lib/address-areas";
 import {
   getAllCategoryDefinitions,
   type CategoryDefinition,
@@ -36,6 +37,8 @@ export type Property = {
   layoutGroup?: LayoutGroup;
   name: string;
   address?: string;
+  /** microCMS `address_area`。高田 / 直江津 / 春日山 / その他 */
+  addressArea?: string;
   price?: string;
   layout?: string;
   rentFee?: string;
@@ -86,10 +89,14 @@ const CMS_SYSTEM_KEYS = new Set([
   "slug",
 ]);
 
+/** 一覧の絞り込み専用。詳細テーブルには出さない。 */
+const DETAIL_HIDDEN_KEYS = new Set(["address_area", "layout_category"]);
+
 const CMS_FIELD_LABELS: Record<string, string> = {
   name: "物件名",
   category: "種別",
   address: "所在地",
+  address_area: "所在地エリア",
   layout: "間取",
   layout_category: "間取り分類",
   price: "価格",
@@ -125,6 +132,7 @@ const localProperties: Property[] = [
     dealKind: "house-mansion",
     name: "幸町中古住宅",
     address: "上越市幸町",
+    addressArea: "高田",
     layout: "5DK",
     price: "650万円",
     landArea: "468.78㎡（141.83坪）",
@@ -187,12 +195,22 @@ function formatCmsValue(value: unknown): string | undefined {
   return undefined;
 }
 
+function readAddressArea(value: unknown): string | undefined {
+  const text = formatCmsValue(value)?.trim();
+  if (!text) {
+    return undefined;
+  }
+  const known = ADDRESS_AREAS.find(
+    (area) => area.label === text || area.value === text,
+  );
+  return known?.label ?? text;
+}
+
 const RENT_FIELD_ORDER = [
   "name",
   "category",
   "address",
   "layout",
-  "layout_category",
   "fee_rent",
   "fee_deposit",
   "fee_gratuity",
@@ -210,6 +228,9 @@ function buildDetailFields(
   const rows: PropertyDetailField[] = [];
 
   for (const key of order) {
+    if (DETAIL_HIDDEN_KEYS.has(key)) {
+      continue;
+    }
     const value = formatCmsValue(item[key]);
     if (!value) {
       continue;
@@ -223,7 +244,7 @@ function buildDetailFields(
   }
 
   for (const [key, raw] of Object.entries(item)) {
-    if (used.has(key) || CMS_SYSTEM_KEYS.has(key)) {
+    if (used.has(key) || CMS_SYSTEM_KEYS.has(key) || DETAIL_HIDDEN_KEYS.has(key)) {
       continue;
     }
     const value = formatCmsValue(raw);
@@ -269,6 +290,7 @@ function mapCmsDeal(item: MicroCMSDeal): Property | null {
     dealKind,
     name: item.name,
     address: item.address,
+    addressArea: readAddressArea(item.address_area),
     price: item.price,
     layout: item.layout,
     landArea: item.area_land,
@@ -332,6 +354,7 @@ const localRentProperties: Property[] = [
     layoutGroup: "1",
     name: "メゾンエール高田",
     address: "新潟県上越市東城町３丁目",
+    addressArea: "高田",
     layout: "1K",
     rentFee: "35,000円",
     deposit: "１ヶ月",
@@ -346,7 +369,6 @@ const localRentProperties: Property[] = [
       { label: "種別", value: "アパート" },
       { label: "所在地", value: "新潟県上越市東城町３丁目" },
       { label: "間取", value: "1K" },
-      { label: "間取り分類", value: "1K/1DK/1LDK" },
       { label: "賃料/月", value: "35,000円" },
       { label: "敷金", value: "１ヶ月" },
       { label: "礼金", value: "なし" },
@@ -378,6 +400,7 @@ function mapCmsRent(item: MicroCMSRent): Property | null {
     layoutGroup: resolveLayoutGroup(item.layout_category),
     name: item.name,
     address: item.address,
+    addressArea: readAddressArea(item.address_area),
     layout: item.layout,
     rentFee: item.fee_rent,
     deposit: item.fee_deposit,
