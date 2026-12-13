@@ -1,7 +1,7 @@
 /** 賃貸・売買共通。microCMS の `address_area` の選択肢と揃える。 */
 export const ADDRESS_AREAS = [
   { value: "takada", label: "高田" },
-  { value: "naoezu", label: "直江津" },
+  { value: "naoetsu", label: "直江津" },
   { value: "kasugayama", label: "春日山" },
   { value: "other", label: "その他" },
 ] as const;

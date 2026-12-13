@@ -47,10 +47,10 @@ URL ツリーの詳細は [`docs/site-map.md`](./site-map.md) を参照。
 - **HTML サイトマップ**: 公開前にリンク一覧だけの簡易版 `/sitemap` を作る。機械向け `sitemap.xml` は別途検討。
 - **賃貸ハブ**: `/rent`。小分類は `/rent/apartment/{1|2|3}`、`/rent/mansion/{1|2|3}`、`/rent/house`、`/rent/store-warehouse`。
 - **売買ハブ**: `/deal`。小分類は `/deal/land`、`/deal/house-mansion`。
-- **物件詳細**: 賃貸・売買共通で **`/properties/[slug]`** のみ（旧案の `/123456` は使わない）。
+- **物件詳細**: 賃貸・売買共通で **`/properties/[slug]`** のみ（旧案の `/123456` は使わない）。画像は Embla Carousel の可変幅（高さ上限内でアスペクト比を維持）で横送りし、クリックした画像は yet-another-react-lightbox で拡大する。送りボタンは左右の丸ボタン（`<` `>`）で、中央の丸印が現在の画像を示す。「（カテゴリ）一覧へ戻る」は履歴があればブラウザバックと同じく履歴を戻し、履歴が無いときだけカテゴリ一覧へ進む。
 - **間取りグループ**: パス末尾の `1` / `2` / `3` は、それぞれ 1K・1DK・1LDK / 2K・2DK・2LDK / 3K・3DK・3LDK の **表示用グループ**。
 - **一覧の実装**: `app/rent/[[...category]]` と `app/deal/[[...category]]` の catch-all。許可するパス組み合わせは `lib/` の定数テーブルでホワイトリストし、未定義は 404。
-- **絞り込み**: カテゴリはパスで表現。アパート・マンションの間取りはパス。所在地エリアは各カテゴリ一覧のクエリ `area`（`takada` / `naoezu` / `kasugayama` / `other`。表示は高田・直江津・春日山・その他）。microCMS の `address_area` と `layout_category` は一覧の絞り込み専用で、物件詳細には出さない。家賃など残りの条件は将来クエリで足す。
+- **絞り込み**: カテゴリはパスで表現。アパート・マンションの間取りはパス。所在地エリアは各カテゴリ一覧のクエリ `area`（`takada` / `naoetsu` / `kasugayama` / `other`。表示は高田・直江津・春日山・その他）。microCMS の `address_area` と `layout_category` は一覧の絞り込み専用で、物件詳細には出さない。家賃など残りの条件は将来クエリで足す。
 - **お知らせ**: パスは `/infos`（旧案 `/info` は使わない）。microCMS API ID `infos` から取得し、接続前のローカル2件と並べて表示する。本文は CMS が HTML、ローカルはプレーンテキスト。
 
 ### 実装の置き場所

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PropertyBreadcrumbs } from "@/components/property/PropertyBreadcrumbs";
+import { PropertyImageCarousel } from "@/app/properties/[slug]/_components/PropertyImageCarousel";
+import { PropertyListBackButton } from "@/app/properties/[slug]/_components/PropertyListBackButton";
 import { buildPropertyInquiryHref } from "@/lib/contact";
 import {
   getDetailFields,
@@ -83,25 +84,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
           ) : null}
         </header>
 
-        {images.length > 0 ? (
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {images.map((image) => (
-              <li
-                key={image.src}
-                className="overflow-hidden rounded-lg border border-stone-200 bg-stone-50"
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  className="h-auto w-full object-cover"
-                  sizes="(max-width: 768px) 100vw, 320px"
-                />
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        {images.length > 0 ? <PropertyImageCarousel images={images} /> : null}
 
         <dl className="mt-8 divide-y divide-stone-200 border-y border-stone-200">
           {detailFields.map((field) => (
@@ -120,12 +103,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         </dl>
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Link
-            href={category.href}
-            className="inline-flex items-center justify-center rounded-lg border border-stone-300 px-5 py-3 text-sm font-medium text-stone-800 hover:bg-stone-50"
-          >
-            {category.title}一覧へ戻る
-          </Link>
+          <PropertyListBackButton href={category.href} label={category.title} />
           <Link
             href={buildPropertyInquiryHref(property.name)}
             className="inline-flex items-center justify-center rounded-lg bg-sky-900 px-5 py-3 text-sm font-medium text-white hover:bg-sky-950"
