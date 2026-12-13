@@ -36,35 +36,35 @@ export default async function Home() {
 
   return (
     <main className="flex flex-1 flex-col bg-white text-stone-900">
-      <section className="relative isolate min-h-[78vh] overflow-hidden bg-stone-200">
+      <section className="bg-white sm:relative sm:isolate sm:min-h-[78vh] sm:overflow-hidden sm:bg-stone-200">
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="aspect-[16/9] w-full bg-cover bg-center sm:absolute sm:inset-0 sm:aspect-auto"
           style={{ backgroundImage: "url(/hero/town.svg)" }}
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-950/20 to-transparent" />
-        <div className="relative mx-auto flex min-h-[78vh] w-full max-w-6xl flex-col justify-end px-4 pb-12 pt-24 sm:px-6 sm:pb-16">
-          <p className="text-sm font-medium tracking-wide text-white/80">
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-stone-950/75 via-stone-950/20 to-transparent sm:block" />
+        <div className="relative mx-auto flex w-full max-w-6xl flex-col px-4 py-10 sm:min-h-[78vh] sm:justify-end sm:px-6 sm:pb-16 sm:pt-24">
+          <p className="text-sm font-medium tracking-wide text-sky-900 sm:text-white/80">
             上越市の不動産
           </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-6xl">
+          <h1 className="mt-3 max-w-3xl md:text-4xl text-3xl font-semibold leading-tight tracking-tight text-stone-900 sm:text-6xl sm:text-white">
             住まいは、
             <br />
             地元の太陽不動産へ。
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-8 text-white/90 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-8 text-stone-700 sm:text-lg sm:text-white/90">
             上越エリアで不動産をお探しの方は、ぜひ一度ご覧下さい。アパートから土地まで、掲載物件をご案内します。
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/rent"
-              className="inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-medium text-stone-900 hover:bg-stone-100"
+              className="inline-flex items-center justify-center rounded-lg bg-sky-900 px-5 py-3 text-sm font-medium text-white hover:bg-sky-950 sm:bg-white sm:text-stone-900 sm:hover:bg-stone-100"
             >
               賃貸物件を見る
             </Link>
             <Link
               href="/deal"
-              className="inline-flex items-center justify-center rounded-lg border border-white/70 px-5 py-3 text-sm font-medium text-white hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-lg border border-stone-300 px-5 py-3 text-sm font-medium text-stone-800 hover:bg-stone-50 sm:border-white/70 sm:text-white sm:hover:bg-white/10"
             >
               売買物件を見る
             </Link>
@@ -92,8 +92,7 @@ export default async function Home() {
               上越市を中心に不動産の売買・賃貸情報等多数ご用意しております。
             </p>
             <p>
-              不動産賃貸（アパート・マンション・戸建て・テナント・月極駐車場）
-              <br />
+              不動産賃貸（アパート・マンション・戸建て・テナント・月極駐車場）、
               不動産売買（土地・建物・分譲地・事業用地）など
             </p>
             <p>不動産情報を豊富に取り揃えて皆様のご来店をお待ちしております。</p>
@@ -104,7 +103,6 @@ export default async function Home() {
             </ul>
             <p>
               お気軽にご相談ください。
-              <br />
               上越市の充実した物件情報の中からあなたのご要望にお応えします。
             </p>
           </div>
@@ -174,10 +172,28 @@ export default async function Home() {
             />
             電車の場合・・・妙高はねうまライン高田駅から徒歩18分
           </p>
+          <p className="mt-2 flex items-center gap-2">
+            <Icon
+              icon="mdi:bus"
+              inline
+              className="size-4 shrink-0"
+              aria-hidden="true"
+            />
+            バスの場合・・・栄町入口停留所から徒歩1分
+          </p>
+          <p className="mt-2 flex items-center gap-2">
+            <Icon
+              icon="mdi:car"
+              inline
+              className="size-4 shrink-0"
+              aria-hidden="true"
+            />
+            車の場合・・・北陸自動車道 上越ICから10分　上信越自動車道 上越高田ICから10分
+          </p>
           <div className="mt-6 overflow-hidden rounded-2xl border border-stone-200">
             <iframe
               title="太陽不動産株式会社の地図"
-              src="https://www.google.com/maps?q=37.1262138,138.2469817&hl=ja&z=17&output=embed"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d795.2809331505982!2d138.24655410850994!3d37.12597120199383!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5ff6771974411a0d%3A0x129325d4c0558309!2z44CSOTQzLTA4Mjcg5paw5r2f55yM5LiK6LaK5biC5qCE55S677yX4oiS77yWIOWkqumZveODk-ODqw!5e0!3m2!1sja!2sjp!4v1797169072230!5m2!1sja!2sjp"
               className="h-[420px] w-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

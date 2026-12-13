@@ -27,7 +27,7 @@ URL ツリーの詳細は [`docs/site-map.md`](./site-map.md) を参照。
 - 環境変数未設定時は現行の `lib/` 定数を表示する。取得失敗時はエラー画面にする。
 - API キーは `NEXT_PUBLIC_` を付けず、Server Component / `lib/` からのみ使う。
 - 仮デザインはライト固定。白背景、本文は墨色、見出しのアクセントは紺。フォントは Noto Sans JP。
-- 共通ヘッダーはロゴを左端に置く。フッターは会社情報。どちらも仮デザインで、後から差し替える。
+- 共通ヘッダーはロゴを左端に置く。フッターは会社情報。どちらも仮デザインで、後から差し替える。スマートフォン幅ではロゴを残し、右のメニューボタンに各リンクを格納する。ヘッダーはページと一緒にスクロールし、画面上部へ固定しない。
 - トップページは仮デザイン。ファーストビューは大きなメインビジュアル。写真が用意できたら `public/hero/town.svg` を差し替える。
 - トップの「ごあいさつ」は、現行サブHP（taiyo-fudousan.net）の文言と、外観写真＋本文の並びを踏襲し、「物件を探す」の上に置く。色は仮デザイン（ライト）に合わせる。
 - トップの末尾に「アクセス」を置き、店舗位置の Google マップ埋め込みを表示する。
@@ -41,7 +41,8 @@ URL ツリーの詳細は [`docs/site-map.md`](./site-map.md) を参照。
 ### サイトマップ・URL
 
 - **実装済**: `/company`、`/infos`、`/infos/[slug]`、`/deal`、`/deal/land`、`/deal/house-mansion`、`/rent`、`/rent/apartment`、`/rent/mansion`、`/rent/house`、`/rent/store-warehouse`、`/properties/[slug]`。カテゴリ定義は `lib/property-routes.ts`。売買は `deal` API、賃貸は `rent` API。アパート・マンションの間取り絞り込みは `layout_category` を `/rent/apartment/1` などのパスに対応させる。
-- **単一ページ**: `/contact`（実装済）。`/privacy-policy` は未実装。
+- **単一ページ**: `/contact`、`/privacy-policy`、`/terms`（実装済）。プライバシーポリシーは [kiyaku.jp のひな型](https://kiyaku.jp/hinagata/privacy.html) を土台に、会員登録・決済がない本サイトの取得項目へ合わせた文案。利用規約は、同サイトに「ユーザー登録が不要なサイト向けひな型はない」とあるため、閲覧とお問い合わせだけを対象に起草した文案。公開前に専門家の確認を推奨する。
+- **トップのメイン画像**: `public/hero/town.svg`（16:9）を PC と共通で使う。スマートフォン幅では画像領域を 16:9 にし、見出しはその下に置く。幅が広がると、従来どおり高さのある領域の上に見出しを重ねる。
 - **物件からの問い合わせ**: `/contact?param=` に物件名を渡し、「問い合わせ物件名」欄へ反映（現行 `contact/index.php?param=` 互換）。
 - **売買ルート**: `/deal` は `app/deal/[[...category]]` に統合。Next.js 16 では `/deal/page.tsx` と optional catch-all の併存不可。
 - **HTML サイトマップ**: 公開前にリンク一覧だけの簡易版 `/sitemap` を作る。機械向け `sitemap.xml` は別途検討。

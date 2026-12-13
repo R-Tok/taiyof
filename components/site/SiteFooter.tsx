@@ -27,7 +27,7 @@ export function SiteFooter() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>Copyright © 2026 太陽不動産株式会社 All Rights Reserved.</p>
           <div className="flex flex-wrap gap-4">
-            <Link href="/privacy" className="hover:text-sky-900">
+            <Link href="/privacy-policy" className="hover:text-sky-900">
               プライバシーポリシー
             </Link>
             <Link href="/terms" className="hover:text-sky-900">
