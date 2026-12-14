@@ -55,7 +55,9 @@ function DealHub() {
 
   return (
     <>
-      <p className="mt-4 leading-8 text-stone-700">{DEAL_HUB.intro}</p>
+      <p className="mt-4 text-sm leading-7 text-stone-700 sm:text-base sm:leading-8">
+        {DEAL_HUB.intro}
+      </p>
       <p className="mt-2 text-sm text-stone-500">{DEAL_HUB.note}</p>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2">

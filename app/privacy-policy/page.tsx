@@ -53,6 +53,9 @@ export default function PrivacyPolicyPage() {
               お問い合わせフォームでは、お名前、フリガナ、メールアドレス、電話番号、お問い合わせ物件名、お問い合わせ内容を取得します。お電話やメールでご相談をいただいた場合は、その連絡先とご相談内容を取得します。
             </p>
             <p className="mt-3">
+              サイトの利用状況を把握するため、第7項のとおり Cookie を通じて閲覧に関する情報を取得します。
+            </p>
+            <p className="mt-3">
               生年月日、銀行口座番号、クレジットカード番号は、本ウェブサイトでは取得しません。
             </p>
           </section>
@@ -109,9 +112,27 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-stone-900">7. クッキー</h2>
+            <h2 className="text-lg font-semibold text-stone-900">7. Cookie</h2>
             <p className="mt-3">
-              当社は、現在、アクセス解析や広告のためにクッキーを設置していません。設置する場合は、このページを更新します。
+              当社は、本ウェブサイトの利用状況を把握するため、Google
+              アナリティクスを使用します。Google アナリティクスは Cookie
+              を使い、閲覧されたページ、参照元、ブラウザや端末の種類、おおよその地域などの情報を収集します。収集した情報はサイトの改善のために用い、広告の配信には使いません。
+            </p>
+            <p className="mt-3">
+              Cookie
+              は、ブラウザの設定により無効にできます。無効にした場合でも、本ウェブサイトの閲覧はできます。
+            </p>
+            <p className="mt-3">
+              Google によるデータの取り扱いは、
+              <a
+                href="https://policies.google.com/privacy"
+                className="underline decoration-stone-300 underline-offset-4 hover:decoration-sky-900"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google のプライバシーポリシー
+              </a>
+              をご確認ください。
             </p>
           </section>
 

@@ -41,7 +41,7 @@ URL ツリーの詳細は [`docs/site-map.md`](./site-map.md) を参照。
 ### サイトマップ・URL
 
 - **実装済**: `/company`、`/infos`、`/infos/[slug]`、`/deal`、`/deal/land`、`/deal/house-mansion`、`/rent`、`/rent/apartment`、`/rent/mansion`、`/rent/house`、`/rent/store-warehouse`、`/properties/[slug]`。カテゴリ定義は `lib/property-routes.ts`。売買は `deal` API、賃貸は `rent` API。アパート・マンションの間取り絞り込みは `layout_category` を `/rent/apartment/1` などのパスに対応させる。
-- **単一ページ**: `/contact`、`/privacy-policy`、`/terms`（実装済）。プライバシーポリシーは [kiyaku.jp のひな型](https://kiyaku.jp/hinagata/privacy.html) を土台に、会員登録・決済がない本サイトの取得項目へ合わせた文案。利用規約は、同サイトに「ユーザー登録が不要なサイト向けひな型はない」とあるため、閲覧とお問い合わせだけを対象に起草した文案。公開前に専門家の確認を推奨する。
+- **単一ページ**: `/contact`、`/privacy-policy`、`/terms`（実装済）。プライバシーポリシーは会員登録・決済がない本サイトの取得項目に合わせ、Cookie は Google アナリティクスによるサイト利用状況の把握として記載する。利用規約は閲覧とお問い合わせだけを対象にする。公開前に専門家の確認を推奨する。
 - **トップのメイン画像**: `public/hero/town.svg`（16:9）を PC と共通で使う。スマートフォン幅では画像領域を 16:9 にし、見出しはその下に置く。幅が広がると、従来どおり高さのある領域の上に見出しを重ねる。
 - **物件からの問い合わせ**: `/contact?param=` に物件名を渡し、「問い合わせ物件名」欄へ反映（現行 `contact/index.php?param=` 互換）。
 - **売買ルート**: `/deal` は `app/deal/[[...category]]` に統合。Next.js 16 では `/deal/page.tsx` と optional catch-all の併存不可。

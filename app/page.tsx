@@ -72,10 +72,10 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <div className="text-center">
           <p className="text-sm font-medium tracking-wide text-sky-900">GREETING</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight">ごあいさつ</h2>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight heading">ごあいさつ</h2>
         </div>
         <div className="mt-8 grid overflow-hidden rounded-2xl border border-stone-200 md:grid-cols-2">
           <div className="relative h-72 bg-stone-100 md:h-full md:min-h-72">
@@ -109,14 +109,14 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-        <h2 className="text-2xl font-semibold tracking-tight">物件を探す</h2>
+      <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        <h2 className="text-2xl font-semibold tracking-tight heading">物件を探す</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {entries.map((entry) => (
             <Link
               key={entry.href}
               href={entry.href}
-              className="group rounded-2xl border border-stone-200 bg-stone-50 p-8 transition-colors hover:border-sky-300 hover:bg-sky-50/40"
+              className="group rounded-2xl border border-stone-200 bg-stone-50 p-4 transition-colors hover:border-sky-300 hover:bg-sky-50/40"
             >
               <p className="text-sm font-medium tracking-wide text-sky-900">
                 {entry.eyebrow}
@@ -125,7 +125,7 @@ export default async function Home() {
                 {entry.title}
               </p>
               <p className="mt-3 leading-7 text-stone-600">{entry.text}</p>
-              <span className="mt-6 inline-block text-sm font-medium text-sky-900">
+              <span className="mt-4 inline-block text-sm font-medium text-sky-900">
                 一覧へ →
               </span>
             </Link>
@@ -134,9 +134,9 @@ export default async function Home() {
       </section>
 
       <section className="border-t border-stone-200 bg-stone-50">
-        <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-semibold tracking-tight">店舗からのお知らせ</h2>
+            <h2 className="text-2xl font-semibold tracking-tight heading">店舗からのお知らせ</h2>
             <Link
               href="/infos"
               className="text-sm font-medium text-sky-900 underline decoration-sky-200 underline-offset-4 hover:decoration-sky-900"
@@ -160,8 +160,8 @@ export default async function Home() {
       </section>
 
       <section className="border-t border-stone-200">
-        <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
-          <h2 className="text-2xl font-semibold tracking-tight">アクセス</h2>
+        <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+          <h2 className="text-2xl font-semibold tracking-tight heading">アクセス</h2>
           <p className="mt-2">〒943-0827 新潟県上越市栄町7-6</p>
           <p className="mt-2 flex items-center gap-2">
             <Icon

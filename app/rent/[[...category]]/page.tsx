@@ -57,7 +57,9 @@ function RentHub() {
 
   return (
     <>
-      <p className="mt-4 leading-8 text-stone-700">{RENT_HUB.intro}</p>
+      <p className="mt-4 text-sm leading-7 text-stone-700 sm:text-base sm:leading-8">
+        {RENT_HUB.intro}
+      </p>
       <p className="mt-2 text-sm text-stone-500">{RENT_HUB.note}</p>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
