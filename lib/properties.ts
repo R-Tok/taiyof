@@ -346,40 +346,6 @@ type MicroCMSRent = MicroCMSDeal & {
   parking?: string;
 };
 
-const localRentProperties: Property[] = [
-  {
-    slug: "maison-aile-takada",
-    categoryKey: "rent/apartment",
-    buildingKind: "apartment",
-    layoutGroup: "1",
-    name: "メゾンエール高田",
-    address: "新潟県上越市東城町３丁目",
-    addressArea: "高田",
-    layout: "1K",
-    rentFee: "35,000円",
-    deposit: "１ヶ月",
-    gratuity: "なし",
-    commonFee: "なし",
-    parking: "3,000円",
-    builtYear: "平成６年３月",
-    notes: "平成２９年３月リフォーム",
-    images: [],
-    detailFields: [
-      { label: "物件名", value: "メゾンエール高田" },
-      { label: "種別", value: "アパート" },
-      { label: "所在地", value: "新潟県上越市東城町３丁目" },
-      { label: "間取", value: "1K" },
-      { label: "賃料/月", value: "35,000円" },
-      { label: "敷金", value: "１ヶ月" },
-      { label: "礼金", value: "なし" },
-      { label: "共益費", value: "なし" },
-      { label: "駐車場", value: "3,000円" },
-      { label: "築年数", value: "平成６年３月" },
-      { label: "備考", value: "平成２９年３月リフォーム", preWrap: true },
-    ],
-  },
-];
-
 function mapCmsRent(item: MicroCMSRent): Property | null {
   const buildingKind = resolveBuildingKind(item.category);
   if (!buildingKind) {
@@ -444,7 +410,7 @@ async function fetchCmsRentProperties(): Promise<Property[]> {
 
 export async function getRentProperties(): Promise<Property[]> {
   if (!isMicroCMSConfigured()) {
-    return localRentProperties;
+    return [];
   }
 
   return fetchCmsRentProperties();

@@ -46,7 +46,7 @@ URL ツリーの詳細は [`docs/site-map.md`](./site-map.md) を参照。
 - **物件からの問い合わせ**: `/contact?param=` に物件名を渡し、「問い合わせ物件名」欄へ反映（現行 `contact/index.php?param=` 互換）。
 - **売買ルート**: `/deal` は `app/deal/[[...category]]` に統合。Next.js 16 では `/deal/page.tsx` と optional catch-all の併存不可。
 - **HTML サイトマップ**: 公開前にリンク一覧だけの簡易版 `/sitemap` を作る。機械向け `sitemap.xml` は別途検討。
-- **賃貸ハブ**: `/rent`。小分類は `/rent/apartment/{1|2|3}`、`/rent/mansion/{1|2|3}`、`/rent/house`、`/rent/store-warehouse`。
+- **賃貸ハブ**: `/rent`。小分類は `/rent/apartment/{1|2|3}`、`/rent/mansion/{1|2|3}`、`/rent/house`、`/rent/store-warehouse`。賃貸物件は microCMS の `rent` だけを表示する。接続前のローカル原稿「メゾンエール高田」は置かない。キー未設定時は空一覧。
 - **売買ハブ**: `/deal`。小分類は `/deal/land`、`/deal/house-mansion`。
 - **物件詳細**: 賃貸・売買共通で **`/properties/[slug]`** のみ（旧案の `/123456` は使わない）。画像は Embla Carousel の可変幅（高さ上限内でアスペクト比を維持）で横送りし、クリックした画像は yet-another-react-lightbox で拡大する。送りボタンは左右の丸ボタン（`<` `>`）で、中央の丸印が現在の画像を示す。「（カテゴリ）一覧へ戻る」は履歴があればブラウザバックと同じく履歴を戻し、履歴が無いときだけカテゴリ一覧へ進む。
 - **間取りグループ**: パス末尾の `1` / `2` / `3` は、それぞれ 1K・1DK・1LDK / 2K・2DK・2LDK / 3K・3DK・3LDK の **表示用グループ**。
