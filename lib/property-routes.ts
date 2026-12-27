@@ -2,6 +2,13 @@
  * 賃貸・売買のカテゴリ URL 定義（ホワイトリスト）。
  * catch-all ルートはここで解決し、未定義パスは 404 にする。
  */
+export {
+  ADDRESS_AREAS,
+  addressAreaLabel,
+  hrefWithAddressArea,
+  parseAddressArea,
+  type AddressArea,
+} from "@/lib/address-areas";
 export type TransactionType = "rent" | "deal";
 
 export type LayoutGroup = "1" | "2" | "3";

@@ -20,7 +20,9 @@ export default function ContactPage() {
         <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
           {CONTACT_PAGE.title}
         </h1>
-        <p className="mt-4 leading-8 text-stone-700">{CONTACT_PAGE.intro}</p>
+        <p className="mt-4 text-sm leading-7 text-stone-700 sm:text-base sm:leading-8">
+          {CONTACT_PAGE.intro}
+        </p>
 
         <section className="mt-8 rounded-lg border border-stone-200 bg-stone-50 p-5">
           <h2 className="text-sm font-semibold text-stone-800">お電話でのお問い合わせ</h2>

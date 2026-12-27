@@ -1,14 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { LAYOUT_GROUP_LABELS, type LayoutGroup } from "@/lib/property-routes";
+import { hrefWithAddressArea, type AddressArea } from "@/lib/address-areas";
+import {
+  LAYOUT_GROUP_LABELS,
+  type LayoutGroup,
+} from "@/lib/property-routes";
 
 type LayoutFilterProps = {
   buildingKind: "apartment" | "mansion";
   value: LayoutGroup | "all";
+  area?: AddressArea;
 };
 
-export function LayoutFilter({ buildingKind, value }: LayoutFilterProps) {
+export function LayoutFilter({ buildingKind, value, area }: LayoutFilterProps) {
   const router = useRouter();
 
   return (
@@ -18,10 +23,10 @@ export function LayoutFilter({ buildingKind, value }: LayoutFilterProps) {
         value={value}
         onChange={(event) => {
           const next = event.target.value;
-          const href =
-            next === "all"
-              ? `/rent/${buildingKind}`
-              : `/rent/${buildingKind}/${next}`;
+          const href = hrefWithAddressArea(
+            next === "all" ? `/rent/${buildingKind}` : `/rent/${buildingKind}/${next}`,
+            area,
+          );
           router.push(href);
         }}
         className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-base text-stone-900"
