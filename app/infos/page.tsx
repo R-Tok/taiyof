@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   formatInfoPublishedAt,
   getInfoPosts,
   getInfoPreviewText,
 } from "@/lib/info-posts";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "店舗からのお知らせ",
   description:
     "太陽不動産株式会社からの休業日や店舗のお知らせ一覧です。",
-};
+  path: "/infos",
+});
 
 export default async function InfosPage() {
   const posts = await getInfoPosts();

@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { getInfoPosts, formatInfoPublishedAt } from "@/lib/info-posts";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "上越市のアパート・マンション・不動産情報",
+export const metadata = pageMetadata({
+  title: "上越市のアパート・マンション・不動産情報 | 太陽不動産株式会社",
   description:
     "新潟県上越市の賃貸・売買物件。太陽不動産株式会社がアパート、マンション、戸建、土地をご案内します。",
-};
+  path: "/",
+});
 
 const greetingPoints = [
   "賃貸物件、売買物件をお探しの方",
@@ -39,22 +40,21 @@ export default async function Home() {
       <section className="bg-white sm:relative sm:isolate sm:min-h-[78vh] sm:overflow-hidden sm:bg-stone-200">
         <div
           className="aspect-[16/9] w-full bg-cover bg-center sm:absolute sm:inset-0 sm:aspect-auto"
-          style={{ backgroundImage: "url(/hero/town.svg)" }}
+          style={{ backgroundImage: "url(/hero/taiyof_HPtop.jpg)" }}
           aria-hidden="true"
         />
         <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-stone-950/75 via-stone-950/20 to-transparent sm:block" />
-        <div className="relative mx-auto flex w-full max-w-6xl flex-col px-4 py-10 sm:min-h-[78vh] sm:justify-end sm:px-6 sm:pb-16 sm:pt-24">
-          <p className="text-sm font-medium tracking-wide text-sky-900 sm:text-white/80">
-            上越市の不動産
-          </p>
-          <h1 className="mt-3 max-w-3xl md:text-4xl text-3xl font-semibold leading-tight tracking-tight text-stone-900 sm:text-6xl sm:text-white">
-            住まいは、
-            <br />
-            地元の太陽不動産へ。
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-8 text-stone-700 sm:text-lg sm:text-white/90">
-            上越エリアで不動産をお探しの方は、ぜひ一度ご覧下さい。アパートから土地まで、掲載物件をご案内します。
-          </p>
+        <div className="relative mx-auto flex w-full max-w-6xl flex-col px-4 py-4 sm:min-h-[78vh] sm:justify-end sm:px-6 sm:pb-16 sm:pt-24">
+          <div className="sm:absolute sm:top-0">
+            <h1 className="mt-3 max-w-3xl md:text-4xl text-3xl font-semibold leading-tight tracking-tight text-stone-900 sm:text-6xl sm:text-white">
+              住まいは、
+              <br />
+              地元の太陽不動産へ。
+            </h1>
+            <p className="mt-3 max-w-xl text-base leading-8 text-stone-700 sm:text-lg sm:text-white/90">
+              上越エリアで不動産をお探しの方は、ぜひ一度ご覧下さい。アパートから土地まで、掲載物件をご案内します。
+            </p>
+          </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/rent"
@@ -72,7 +72,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <section className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-6">
         <div className="text-center">
           <p className="text-sm font-medium tracking-wide text-sky-900">GREETING</p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight heading">ごあいさつ</h2>
@@ -109,8 +109,11 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-        <h2 className="text-2xl font-semibold tracking-tight heading">物件を探す</h2>
+      <section className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-6">
+      <div className="text-center">
+          <p className="text-sm font-medium tracking-wide text-sky-900">PROPERTIES</p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight heading">物件を探す</h2>
+        </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {entries.map((entry) => (
             <Link
@@ -135,16 +138,13 @@ export default async function Home() {
 
       <section className="border-t border-stone-200 bg-stone-50">
         <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-semibold tracking-tight heading">店舗からのお知らせ</h2>
-            <Link
-              href="/infos"
-              className="text-sm font-medium text-sky-900 underline decoration-sky-200 underline-offset-4 hover:decoration-sky-900"
-            >
-              すべて見る
-            </Link>
+          <div className="flex items-end justify-center gap-4">
+            <div className="text-center">
+              <p className="text-sm font-medium tracking-wide text-sky-900">INFOS</p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight heading">店舗からのお知らせ</h2>
+            </div>
           </div>
-          <ul className="mt-6 divide-y divide-stone-200 border-y border-stone-200 bg-white">
+          <ul className="mt-6 mb-3 divide-y divide-stone-200 border-y border-stone-200 bg-white">
             {posts.map((post) => (
               <li key={post.slug}>
                 <Link href={`/infos/${post.slug}`} className="block px-4 py-5 hover:bg-stone-50">
@@ -156,13 +156,24 @@ export default async function Home() {
               </li>
             ))}
           </ul>
+          <Link
+              href="/infos"
+              className="text-sm font-medium text-sky-900 underline decoration-sky-200 underline-offset-4 hover:decoration-sky-900 absolute left-4 sm:relative"
+            >
+              → すべて見る
+            </Link>
         </div>
       </section>
 
       <section className="border-t border-stone-200">
         <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-          <h2 className="text-2xl font-semibold tracking-tight heading">アクセス</h2>
-          <p className="mt-2">〒943-0827 新潟県上越市栄町7-6</p>
+        <div className="text-center">
+          <p className="text-sm font-medium tracking-wide text-sky-900">ACCESS</p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight heading">アクセス</h2>
+        </div>
+
+        <p className="mt-2">〒943-0827 新潟県上越市栄町7-6</p>
+        <div className="text-sm">
           <p className="mt-2 flex items-center gap-2">
             <Icon
               icon="mdi:train"
@@ -190,6 +201,7 @@ export default async function Home() {
             />
             車の場合・・・北陸自動車道 上越ICから10分　上信越自動車道 上越高田ICから10分
           </p>
+        </div>
           <div className="mt-6 overflow-hidden rounded-2xl border border-stone-200">
             <iframe
               title="太陽不動産株式会社の地図"

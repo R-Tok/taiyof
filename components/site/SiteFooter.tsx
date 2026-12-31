@@ -27,6 +27,21 @@ export function SiteFooter() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>Copyright © 2026 太陽不動産株式会社 All Rights Reserved.</p>
           <div className="flex flex-wrap gap-4">
+            <Link href="/rent" className="hover:text-sky-900">
+              賃貸物件
+            </Link>
+            <Link href="/deal" className="hover:text-sky-900">
+              売買物件
+            </Link>
+            <Link href="/company" className="hover:text-sky-900">
+              会社概要
+            </Link>
+            <Link href="/infos" className="hover:text-sky-900">
+              お知らせ
+            </Link>
+            <Link href="/sitemap" className="hover:text-sky-900">
+              サイトマップ
+            </Link>
             <Link href="/privacy-policy" className="hover:text-sky-900">
               プライバシーポリシー
             </Link>

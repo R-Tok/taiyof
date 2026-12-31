@@ -8,6 +8,7 @@ import {
   getInfoPostSlugs,
   getInfoPreviewText,
 } from "@/lib/info-posts";
+import { pageMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -25,13 +26,17 @@ export async function generateMetadata({
   const post = await getInfoPostBySlug(slug);
 
   if (!post) {
-    return { title: "お知らせが見つかりません" };
+    return {
+      title: "お知らせが見つかりません",
+      robots: { index: false, follow: false },
+    };
   }
 
-  return {
+  return pageMetadata({
     title: post.title,
     description: getInfoPreviewText(post, 120),
-  };
+    path: `/infos/${post.slug}`,
+  });
 }
 
 export default async function InfoDetailPage({ params }: PageProps) {
