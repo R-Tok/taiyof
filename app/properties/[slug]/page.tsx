@@ -15,6 +15,10 @@ import {
   getCategoryBreadcrumbs,
 } from "@/lib/property-routes";
 import { absoluteUrl, pageMetadata, propertyDescription } from "@/lib/seo";
+import {
+  isStaticParamPlaceholder,
+  staticParamsFromSlugs,
+} from "@/lib/static-params";
 import { JsonLd } from "@/components/site/JsonLd";
 
 type PageProps = {
@@ -27,11 +31,18 @@ function getCategoryForProperty(categoryKey: string) {
 
 export async function generateStaticParams() {
   const slugs = await getPropertySlugs();
-  return slugs.map((slug) => ({ slug }));
+  return staticParamsFromSlugs(slugs);
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (isStaticParamPlaceholder(slug)) {
+    return {
+      title: "物件が見つかりません",
+      robots: { index: false, follow: false },
+    };
+  }
+
   const property = await getPropertyBySlug(slug);
 
   if (!property) {
@@ -59,6 +70,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function PropertyDetailPage({ params }: PageProps) {
   const { slug } = await params;
+  if (isStaticParamPlaceholder(slug)) {
+    notFound();
+  }
+
   const property = await getPropertyBySlug(slug);
 
   if (!property) {

@@ -1,6 +1,5 @@
 /**
- * 店舗からのお知らせ。
- * 表示用の型は固定し、取得元だけ microCMS / ローカル定数を切り替える。
+ * 店舗からのお知らせ。microCMS の `infos` だけを表示する。
  */
 import { cacheLife, cacheTag } from "next/cache";
 import {
@@ -20,12 +19,10 @@ export type InfoPost = {
   slug: string;
   title: string;
   body: string;
-  bodyFormat: "plain" | "html";
   /** ISO 8601（登録日時） */
   publishedAt: string;
   category?: string;
   image?: InfoPostImage;
-  source: "local" | "cms";
 };
 
 type MicroCMSCategory = {
@@ -41,9 +38,6 @@ type MicroCMSInfo = {
   slug?: string;
   category?: MicroCMSCategory | null;
 };
-
-const localInfoPosts: InfoPost[] = [
-];
 
 function sortByPublishedAt(posts: InfoPost[]): InfoPost[] {
   return [...posts].sort(
@@ -62,10 +56,8 @@ function mapCmsInfo(item: MicroCMSInfo): InfoPost | null {
     slug,
     title: item.title,
     body: item.content,
-    bodyFormat: "html",
     publishedAt: item.publishedAt,
     category: item.category?.name,
-    source: "cms",
   };
 }
 
@@ -89,34 +81,22 @@ async function fetchCmsInfoPosts(): Promise<InfoPost[]> {
       },
     });
 
-    return data.contents
-      .map(mapCmsInfo)
-      .filter((post): post is InfoPost => post !== null);
+    return sortByPublishedAt(
+      data.contents
+        .map(mapCmsInfo)
+        .filter((post): post is InfoPost => post !== null),
+    );
   } catch (cause) {
     throw new MicroCMSFetchError("お知らせの取得に失敗しました。", { cause });
   }
 }
 
-function mergeInfoPosts(cmsPosts: InfoPost[]): InfoPost[] {
-  const bySlug = new Map<string, InfoPost>();
-
-  for (const post of localInfoPosts) {
-    bySlug.set(post.slug, post);
-  }
-  for (const post of cmsPosts) {
-    bySlug.set(post.slug, post);
-  }
-
-  return sortByPublishedAt([...bySlug.values()]);
-}
-
 export async function getInfoPosts(): Promise<InfoPost[]> {
   if (!isMicroCMSConfigured()) {
-    return sortByPublishedAt(localInfoPosts);
+    return [];
   }
 
-  const cmsPosts = await fetchCmsInfoPosts();
-  return mergeInfoPosts(cmsPosts);
+  return fetchCmsInfoPosts();
 }
 
 export async function getInfoPostBySlug(
@@ -140,14 +120,11 @@ export function formatInfoPublishedAt(iso: string): string {
 }
 
 export function getInfoPreviewText(post: InfoPost, maxLength = 80): string {
-  const plain =
-    post.bodyFormat === "html"
-      ? post.body
-          .replace(/<[^>]+>/g, " ")
-          .replace(/&nbsp;/g, " ")
-          .replace(/\s+/g, " ")
-          .trim()
-      : post.body.trim();
+  const plain = post.body
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
   if (plain.length <= maxLength) {
     return plain;

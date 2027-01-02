@@ -92,13 +92,17 @@ export default async function SitemapPage() {
         </SitemapSection>
 
         <SitemapSection title="お知らせ">
-          {posts.map((post) => (
-            <SitemapLink
-              key={post.slug}
-              href={`/infos/${post.slug}`}
-              label={post.title}
-            />
-          ))}
+          {posts.length === 0 ? (
+            <li className="py-2 text-stone-500">現在、お知らせはありません。</li>
+          ) : (
+            posts.map((post) => (
+              <SitemapLink
+                key={post.slug}
+                href={`/infos/${post.slug}`}
+                label={post.title}
+              />
+            ))
+          )}
         </SitemapSection>
       </div>
     </main>

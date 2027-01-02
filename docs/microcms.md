@@ -8,7 +8,7 @@
 - API ID はお知らせ `infos`、売買物件 `deal`、賃貸物件 `rent`。
 - 詳細 URL は **カスタム `slug` フィールド**。
 - キャッシュ + 公開時 Webhook。
-- キー未設定時は `lib/` の定数。ただし賃貸物件はローカル原稿を置かず、空一覧にする。取得失敗時はエラー画面。
+- キー未設定時は `lib/` の定数。ただし賃貸物件とお知らせはローカル原稿を置かず、空一覧にする。取得失敗時はエラー画面。
 - API キーはクライアントに出さない。
 
 ## 環境変数
@@ -52,7 +52,7 @@ MICROCMS_API_KEY=your-api-key
 4. **ローカルに `.env.local` を置く**（値は管理画面からコピー）
 5. **コード側（お知らせは接続済）**
    - `lib/microcms.ts` … クライアント
-   - `lib/info-posts.ts` … CMS 取得 + ローカル定数のマージ
+   - `lib/info-posts.ts` … CMS 取得。キー未設定時は空一覧
    - `app/infos` / `app/infos/[slug]`
    - 画像フィールド追加時は `next.config.ts` に `images.microcms-assets.io` を許可
    - 再検証用 Route Handler + Webhook は未実装（`cacheTag("infos")` のみ付与済）
@@ -64,4 +64,4 @@ MICROCMS_API_KEY=your-api-key
 
 - 「properties API から物件を取る」は **今の最初の接続先ではない**。先は `infos`。
 - 「一覧コンポーネントに渡す」は、ページ（Server Component）で取得 → 既存の表示へ渡す、で足りる。Client で fetch しない。
-- 失敗時「適切なエラー」は、空一覧にしない（確定どおりエラー画面）。キー未設定だけローカル定数。賃貸物件はローカル原稿を置かない。
+- 失敗時「適切なエラー」は、空一覧にしない（確定どおりエラー画面）。キー未設定だけローカル定数。賃貸物件とお知らせはローカル原稿を置かない。
