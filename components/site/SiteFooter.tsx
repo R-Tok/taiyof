@@ -3,7 +3,7 @@ import Link from "next/link";
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-stone-200 bg-stone-100 text-stone-700">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-start md:justify-between">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6 sm:px-6 md:flex-row md:items-start md:justify-between">
         <p className="text-base font-semibold text-stone-900">太陽不動産株式会社</p>
         <div className="text-sm leading-7">
           <p>新潟県知事免許(13)1633</p>
@@ -15,19 +15,19 @@ export function SiteFooter() {
             </a>
             {"　/　FAX：025-523-7340"}
           </p>
-          <p>
+          {/* <p>
             E-mail：
             <a href="mailto:info@taiyo-f.net" className="underline decoration-stone-300 underline-offset-4 hover:decoration-sky-900">
               info@taiyo-f.net
             </a>
-          </p>
+          </p> */}
         </div>
       </div>
       <div className="border-t border-stone-200">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>Copyright © 2026 太陽不動産株式会社 All Rights Reserved.</p>
           <div className="flex flex-wrap gap-4">
-            <Link href="/rent" className="hover:text-sky-900">
+            {/* <Link href="/rent" className="hover:text-sky-900">
               賃貸物件
             </Link>
             <Link href="/deal" className="hover:text-sky-900">
@@ -38,7 +38,7 @@ export function SiteFooter() {
             </Link>
             <Link href="/infos" className="hover:text-sky-900">
               お知らせ
-            </Link>
+            </Link> */}
             <Link href="/sitemap" className="hover:text-sky-900">
               サイトマップ
             </Link>
@@ -48,9 +48,9 @@ export function SiteFooter() {
             <Link href="/terms" className="hover:text-sky-900">
               利用規約
             </Link>
-            <Link href="/contact" className="hover:text-sky-900">
+            {/* <Link href="/contact" className="hover:text-sky-900">
               お問い合わせ
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>

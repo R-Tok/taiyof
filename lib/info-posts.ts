@@ -43,28 +43,6 @@ type MicroCMSInfo = {
 };
 
 const localInfoPosts: InfoPost[] = [
-  {
-    slug: "2025-06-holiday",
-    title: "6月の休業日",
-    body: "6/30 お休みします",
-    bodyFormat: "plain",
-    publishedAt: "2025-06-01T09:00:00+09:00",
-    source: "local",
-  },
-  {
-    slug: "kanban-inu",
-    title: "店舗からのお知らせ",
-    body: "看板犬",
-    bodyFormat: "plain",
-    publishedAt: "2025-05-20T14:30:00+09:00",
-    source: "local",
-    image: {
-      src: "/infos/kanban-inu.svg",
-      alt: "店舗の看板犬のイメージ",
-      width: 640,
-      height: 480,
-    },
-  },
 ];
 
 function sortByPublishedAt(posts: InfoPost[]): InfoPost[] {
