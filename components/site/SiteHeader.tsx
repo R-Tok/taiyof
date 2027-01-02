@@ -53,7 +53,8 @@ export function SiteHeader() {
       <nav
         id="site-menu"
         aria-label="主要"
-        className={`${open ? "flex" : "hidden"} flex-col border-t border-stone-200 px-4 py-2 text-sm font-medium sm:hidden`}
+        className={`${open ? "flex" : "hidden"} flex-col border-t border-stone-200 px-4 py-2 text-sm underline font-medium sm:hidden`}
+        style={{ backgroundColor: "#faf3f3" }}
       >
         {navItems.map((item) => (
           <NavLink key={item.href} href={item.href} label={item.label} />

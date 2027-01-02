@@ -90,11 +90,10 @@ export function PropertyImageCarousel({ images }: PropertyImageCarouselProps) {
                 type="button"
                 onClick={() => setLightboxIndex(index)}
                 className="block overflow-hidden rounded-lg border border-stone-200 bg-stone-50"
-                aria-label={`${image.alt}を拡大表示`}
               >
                 <Image
                   src={image.src}
-                  alt=""
+                  alt={`${image.alt}を拡大表示`}
                   width={image.width}
                   height={image.height}
                   className="h-auto w-auto max-h-72 max-w-[min(100vw-3rem,36rem)] sm:max-h-[28rem]"

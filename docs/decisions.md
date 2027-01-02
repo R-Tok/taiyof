@@ -24,7 +24,7 @@ URL ツリーの詳細は [`docs/site-map.md`](./site-map.md) を参照。
 - microCMS の API ID は、お知らせ `infos`、売買物件 `deal`、賃貸物件 `rent`。物件詳細の URL は slug フィールドがあればそれを使い、無ければコンテンツ ID。
 - 詳細 URL 用にコンテンツへ **`slug` フィールド** を持たせる（コンテンツ ID は URL に使わない）。
 - 反映は **一定時間キャッシュ + 公開時 Webhook で再生成**。
-- 環境変数未設定時は現行の `lib/` 定数を表示する。取得失敗時はエラー画面にする。
+- 環境変数未設定時は現行の `lib/` 定数を表示する。ただし賃貸物件とお知らせはローカル原稿を置かず、空一覧にする。取得失敗時はエラー画面にする。
 - API キーは `NEXT_PUBLIC_` を付けず、Server Component / `lib/` からのみ使う。
 - 仮デザインはライト固定。白背景、本文は墨色、見出しのアクセントは紺。フォントは Noto Sans JP。
 - 共通ヘッダーはロゴを左端に置く。フッターは会社情報。どちらも仮デザインで、後から差し替える。スマートフォン幅ではロゴを残し、右のメニューボタンに各リンクを格納する。ヘッダーはページと一緒にスクロールし、画面上部へ固定しない。
@@ -40,19 +40,20 @@ URL ツリーの詳細は [`docs/site-map.md`](./site-map.md) を参照。
 
 ### サイトマップ・URL
 
-- **実装済**: `/company`、`/infos`、`/infos/[slug]`、`/deal`、`/deal/land`、`/deal/house-mansion`、`/rent`、`/rent/apartment`、`/rent/mansion`、`/rent/house`、`/rent/store-warehouse`、`/properties/[slug]`。カテゴリ定義は `lib/property-routes.ts`。売買は `deal` API、賃貸は `rent` API。アパート・マンションの間取り絞り込みは `layout_category` を `/rent/apartment/1` などのパスに対応させる。
-- **単一ページ**: `/contact`、`/privacy-policy`、`/terms`（実装済）。プライバシーポリシーは会員登録・決済がない本サイトの取得項目に合わせ、Cookie は Google アナリティクスによるサイト利用状況の把握として記載する。利用規約は閲覧とお問い合わせだけを対象にする。公開前に専門家の確認を推奨する。
-- **トップのメイン画像**: `public/hero/town.svg`（16:9）を PC と共通で使う。スマートフォン幅では画像領域を 16:9 にし、見出しはその下に置く。幅が広がると、従来どおり高さのある領域の上に見出しを重ねる。
+- **実装済**: `/company`、`/infos`、`/infos/[slug]`、`/deal`、`/deal/land`、`/deal/house-mansion`、`/rent`、`/rent/apartment`、`/rent/mansion`、`/rent/house`、`/rent/store-warehouse`、`/properties/[slug]`、`/sitemap`。カテゴリ定義は `lib/property-routes.ts`。売買は `deal` API、賃貸は `rent` API。アパート・マンションの間取り絞り込みは `layout_category` を `/rent/apartment/1` などのパスに対応させる。
+- **単一ページ**: `/contact`、`/privacy-policy`、`/terms`、`/sitemap`（実装済）。プライバシーポリシーは会員登録・決済がない本サイトの取得項目に合わせ、Cookie は Google アナリティクスによるサイト利用状況の把握として記載する。利用規約は閲覧とお問い合わせだけを対象にする。公開前に専門家の確認を推奨する。
+- **トップのメイン画像**: `public/hero/taiyof_HPtop.jpg`（16:9）を PC と共通で使う。スマートフォン幅では画像領域を 16:9 にし、見出しはその下に置く。幅が広がると、従来どおり高さのある領域の上に見出しを重ねる。
 - **物件からの問い合わせ**: `/contact?param=` に物件名を渡し、「問い合わせ物件名」欄へ反映（現行 `contact/index.php?param=` 互換）。
 - **売買ルート**: `/deal` は `app/deal/[[...category]]` に統合。Next.js 16 では `/deal/page.tsx` と optional catch-all の併存不可。
-- **HTML サイトマップ**: 公開前にリンク一覧だけの簡易版 `/sitemap` を作る。機械向け `sitemap.xml` は別途検討。
+- **HTML サイトマップ**: `/sitemap` にリンク一覧の簡易版を置く（実装済）。機械向け `sitemap.xml` は別途検討。
+- **検索向けの出力**: 各ページに title、description、canonical を付ける。共有用に Open Graph を付ける。会社情報は構造化データで出す。Vercel の Preview は検索に載せない。公開 URL は `SITE_URL` が決まるまで固定しない。
 - **賃貸ハブ**: `/rent`。小分類は `/rent/apartment/{1|2|3}`、`/rent/mansion/{1|2|3}`、`/rent/house`、`/rent/store-warehouse`。賃貸物件は microCMS の `rent` だけを表示する。接続前のローカル原稿「メゾンエール高田」は置かない。キー未設定時は空一覧。
 - **売買ハブ**: `/deal`。小分類は `/deal/land`、`/deal/house-mansion`。
 - **物件詳細**: 賃貸・売買共通で **`/properties/[slug]`** のみ（旧案の `/123456` は使わない）。画像は Embla Carousel の可変幅（高さ上限内でアスペクト比を維持）で横送りし、クリックした画像は yet-another-react-lightbox で拡大する。送りボタンは左右の丸ボタン（`<` `>`）で、中央の丸印が現在の画像を示す。「（カテゴリ）一覧へ戻る」は履歴があればブラウザバックと同じく履歴を戻し、履歴が無いときだけカテゴリ一覧へ進む。
 - **間取りグループ**: パス末尾の `1` / `2` / `3` は、それぞれ 1K・1DK・1LDK / 2K・2DK・2LDK / 3K・3DK・3LDK の **表示用グループ**。
 - **一覧の実装**: `app/rent/[[...category]]` と `app/deal/[[...category]]` の catch-all。許可するパス組み合わせは `lib/` の定数テーブルでホワイトリストし、未定義は 404。
 - **絞り込み**: カテゴリはパスで表現。アパート・マンションの間取りはパス。所在地エリアは各カテゴリ一覧のクエリ `area`（`takada` / `naoetsu` / `kasugayama` / `other`。表示は高田・直江津・春日山・その他）。microCMS の `address_area` と `layout_category` は一覧の絞り込み専用で、物件詳細には出さない。家賃など残りの条件は将来クエリで足す。
-- **お知らせ**: パスは `/infos`（旧案 `/info` は使わない）。microCMS API ID `infos` から取得し、接続前のローカル2件と並べて表示する。本文は CMS が HTML、ローカルはプレーンテキスト。
+- **お知らせ**: パスは `/infos`（旧案 `/info` は使わない）。microCMS API ID `infos` だけを表示する。ローカル原稿は置かない。キー未設定時は空一覧。本文は CMS の HTML。
 
 ### 実装の置き場所
 

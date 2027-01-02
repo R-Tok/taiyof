@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactFormWithSearchParams } from "@/components/contact/ContactFormWithSearchParams";
 import { CONTACT_PAGE } from "@/lib/contact";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "お問い合わせ",
   description:
     "太陽不動産株式会社への物件お問い合わせ。電話またはフォームよりご連絡ください。",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

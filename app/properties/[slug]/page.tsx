@@ -14,6 +14,12 @@ import {
   getAllCategoryDefinitions,
   getCategoryBreadcrumbs,
 } from "@/lib/property-routes";
+import { absoluteUrl, pageMetadata, propertyDescription } from "@/lib/seo";
+import {
+  isStaticParamPlaceholder,
+  staticParamsFromSlugs,
+} from "@/lib/static-params";
+import { JsonLd } from "@/components/site/JsonLd";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -25,25 +31,49 @@ function getCategoryForProperty(categoryKey: string) {
 
 export async function generateStaticParams() {
   const slugs = await getPropertySlugs();
-  return slugs.map((slug) => ({ slug }));
+  return staticParamsFromSlugs(slugs);
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (isStaticParamPlaceholder(slug)) {
+    return {
+      title: "物件が見つかりません",
+      robots: { index: false, follow: false },
+    };
+  }
+
   const property = await getPropertyBySlug(slug);
 
   if (!property) {
-    return { title: "物件が見つかりません" };
+    return {
+      title: "物件が見つかりません",
+      robots: { index: false, follow: false },
+    };
   }
 
-  return {
+  const metadata = pageMetadata({
     title: property.name,
-    description: `${property.address ?? ""} ${property.price ?? ""}`.trim(),
+    description: propertyDescription(property),
+    path: `/properties/${property.slug}`,
+  });
+  const image = property.thumbnail ?? property.images[0];
+
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      images: image ? [{ url: image.src, alt: image.alt }] : undefined,
+    },
   };
 }
 
 export default async function PropertyDetailPage({ params }: PageProps) {
   const { slug } = await params;
+  if (isStaticParamPlaceholder(slug)) {
+    notFound();
+  }
+
   const property = await getPropertyBySlug(slug);
 
   if (!property) {
@@ -64,11 +94,30 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
   const breadcrumbs = [
     ...getCategoryBreadcrumbs(category),
-    { label: property.name },
+    { label: property.name, href: `/properties/${property.slug}` },
   ];
+
+  const listingImage = property.thumbnail ?? property.images[0];
 
   return (
     <main className="flex flex-1 flex-col bg-white text-stone-900">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "RealEstateListing",
+          name: property.name,
+          description: propertyDescription(property),
+          url: absoluteUrl(`/properties/${property.slug}`),
+          image: listingImage?.src,
+          address: property.address
+            ? {
+                "@type": "PostalAddress",
+                streetAddress: property.address,
+                addressCountry: "JP",
+              }
+            : undefined,
+        }}
+      />
       <article className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
         <PropertyBreadcrumbs items={breadcrumbs} />
 

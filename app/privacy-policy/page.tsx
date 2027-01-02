@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { companyName } from "@/lib/company-profile";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "プライバシーポリシー",
   description: "太陽不動産株式会社の個人情報の取り扱いについてご案内します。",
-};
+  path: "/privacy-policy",
+});
 
 const purposes = [
   "お問い合わせへの回答、物件のご紹介、内見やご契約に向けたご連絡のため",
@@ -35,7 +36,7 @@ export default function PrivacyPolicyPage() {
               <li>代表者：代表取締役　徳永　康弘</li>
               <li>所在地：〒943-0827　新潟県上越市栄町7番6号</li>
               <li>電話：025-524-7651</li>
-              <li>
+              {/* <li>
                 メール：
                 <a
                   href="mailto:info@taiyo-f.net"
@@ -43,7 +44,7 @@ export default function PrivacyPolicyPage() {
                 >
                   info@taiyo-f.net
                 </a>
-              </li>
+              </li> */}
             </ul>
           </section>
 

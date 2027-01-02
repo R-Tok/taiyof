@@ -25,7 +25,7 @@ export const companyProfileItems: CompanyProfileItem[] = [
   },
   {
     label: "営業時間",
-    lines: ["8：30～18：30迄　（定休日 年末年始、盆休）"],
+    lines: ["8：30～18：30迄　（定休日 日曜日・年末年始・盆休）"],
   },
   { label: "資本金", lines: ["2,000万円"] },
   {

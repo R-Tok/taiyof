@@ -17,6 +17,7 @@ import {
   resolveCategory,
   type CategoryDefinition,
 } from "@/lib/property-routes";
+import { pageMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ category?: string[] }>;
@@ -37,19 +38,26 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!definition) {
     if (!category?.length) {
-      return {
-        title: "賃貸物件",
+      return pageMetadata({
+        title: "上越市の賃貸物件",
         description:
           "上越市の賃貸物件。アパート、マンション、戸建住宅、店舗・倉庫をご案内します。",
-      };
+        path: "/rent",
+      });
     }
-    return { title: "賃貸物件" };
+    return {
+      title: "賃貸物件",
+      robots: { index: false, follow: false },
+    };
   }
 
-  return {
-    title: definition.title,
-    description: `${definition.title}の賃貸物件一覧です。`,
-  };
+  return pageMetadata({
+    title: `上越市の${definition.title}賃貸`,
+    description: definition.description
+      ? `${definition.description}。上越市の賃貸物件一覧です。`
+      : `${definition.title}の賃貸物件一覧です。`,
+    path: definition.href,
+  });
 }
 
 function RentHub() {

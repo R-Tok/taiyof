@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { companyName } from "@/lib/company-profile";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "利用規約",
   description: "太陽不動産株式会社のウェブサイトの利用条件をご案内します。",
-};
+  path: "/terms",
+});
 
 const prohibited = [
   "虚偽の内容でお問い合わせを送ること",

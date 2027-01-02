@@ -8,6 +8,11 @@ import {
   getInfoPostSlugs,
   getInfoPreviewText,
 } from "@/lib/info-posts";
+import { pageMetadata } from "@/lib/seo";
+import {
+  isStaticParamPlaceholder,
+  staticParamsFromSlugs,
+} from "@/lib/static-params";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -15,27 +20,42 @@ type PageProps = {
 
 export async function generateStaticParams() {
   const slugs = await getInfoPostSlugs();
-  return slugs.map((slug) => ({ slug }));
+  return staticParamsFromSlugs(slugs);
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (isStaticParamPlaceholder(slug)) {
+    return {
+      title: "お知らせが見つかりません",
+      robots: { index: false, follow: false },
+    };
+  }
+
   const post = await getInfoPostBySlug(slug);
 
   if (!post) {
-    return { title: "お知らせが見つかりません" };
+    return {
+      title: "お知らせが見つかりません",
+      robots: { index: false, follow: false },
+    };
   }
 
-  return {
+  return pageMetadata({
     title: post.title,
     description: getInfoPreviewText(post, 120),
-  };
+    path: `/infos/${post.slug}`,
+  });
 }
 
 export default async function InfoDetailPage({ params }: PageProps) {
   const { slug } = await params;
+  if (isStaticParamPlaceholder(slug)) {
+    notFound();
+  }
+
   const post = await getInfoPostBySlug(slug);
 
   if (!post) {
@@ -72,14 +92,10 @@ export default async function InfoDetailPage({ params }: PageProps) {
         </header>
 
         <div className="mt-8 space-y-8">
-          {post.bodyFormat === "html" ? (
-            <div
-              className="info-html text-base leading-8"
-              dangerouslySetInnerHTML={{ __html: post.body }}
-            />
-          ) : (
-            <p className="whitespace-pre-wrap text-base leading-8">{post.body}</p>
-          )}
+          <div
+            className="info-html text-base leading-8"
+            dangerouslySetInnerHTML={{ __html: post.body }}
+          />
 
           {post.image ? (
             <figure className="overflow-hidden rounded-lg border border-stone-200 bg-stone-50">

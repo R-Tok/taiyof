@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { companyName, companyProfileItems } from "@/lib/company-profile";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "会社概要",
   description:
     "太陽不動産株式会社の会社概要です。所在地、営業時間、宅地建物取引業者登録などの情報をご案内します。",
-};
+  path: "/company",
+});
 
 function ProfileLine({ line }: { line: string }) {
   const tel = line.match(/^TEL：(.+)$/);
